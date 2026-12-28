@@ -1,0 +1,11 @@
+Model Information:
+* title:	Thunderbird "Hillbilly" 1957
+* source:	https://sketchfab.com/3d-models/thunderbird-hillbilly-1957-e990ca3f9ab64e13af7267ee9111953e
+* author:	Juliko Banditto (https://sketchfab.com/juliko_banditto)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Thunderbird "Hillbilly" 1957" (https://sketchfab.com/3d-models/thunderbird-hillbilly-1957-e990ca3f9ab64e13af7267ee9111953e) by Juliko Banditto (https://sketchfab.com/juliko_banditto) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

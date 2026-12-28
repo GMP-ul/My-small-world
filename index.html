@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/horror.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/shadows.js"></script>
+</head>
+<body>
+    <a-scene shadow="type: pcfsoft" shadow-all horror game-menu
+         fog="type: linear; color: #05060a; near: 8; far: 20">
+
+        <a-assets timeout="30000">
+            <img id="floorColor"
+                src="assets/models/floor_tile_material/textures/DefaultMaterial_baseColor.jpeg">
+            <img id="floorMetallicRoughness"
+                src="assets/models/floor_tile_material/textures/DefaultMaterial_metallicRoughness.png">
+            <img id="floorNormal"
+                src="assets/models/floor_tile_material/textures/DefaultMaterial_normal.png">
+            <img id="sky"
+                src="assets/models/space_nebula_hdri_panorama_360_skydome/textures/.003_emissive.png">
+            <img id="dirtColor"
+                src="assets/models/Floor/dirt/textures/Scene_-_Root_baseColor.png">
+            <img id="dirtMetallicRoughness"
+                src="assets/models/Floor/dirt/textures/Scene_-_Root_metallicRoughness.png">
+            <img id="dirtNormal"
+                src="assets/models/Floor/dirt/textures/Scene_-_Root_normal.png">
+            <a-asset-item id="buildingModel"
+                src="assets/models/old_concrete_building_pack__lowpoly/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="car-1"
+                src="assets/models/thunderbird_hillbilly_1957/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="wall-1"
+                src="assets/models/wall/concrete_wall/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="building-2"
+                src="assets/models/buildings/building/scene.gltf">
+            </a-asset-item>
+            <!-- LAND -->
+            <a-asset-item id="dirt1"
+                src="assets/models/Floor/dirt/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="dirt2"
+                src="assets/models/Floor/dry_dirt/scene.gltf">
+            </a-asset-item>
+            <!-- ROAD -->
+            <a-asset-item id="road1"
+                src="assets/models/highway_road/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="box-skin"
+                src="assets/models/floor_tile_material/scene.gltf">
+            </a-asset-item>
+            <a-asset-item id="player-skin"
+                src="assets/models/Player/eye/scene.gltf">
+            </a-asset-item>
+        </a-assets>
+
+        <!-- ENVIRONMENT -->
+        <a-sky src="#sky"></a-sky>
+
+        <!-- Light -->
+        <!-- <a-entity id="sunTarget" position="13 0 10"></a-entity>
+
+        <a-entity
+            light="type: directional; color: #FFFFFF; intensity: 1.5;
+                target: #sunTarget; castShadow: true;
+                shadowMapWidth: 2048; shadowMapHeight: 2048;
+                shadowCameraLeft: -20; shadowCameraRight: 20;
+                shadowCameraTop: 20; shadowCameraBottom: -20;
+                shadowCameraFar: 100; shadowBias: -0.0005"
+            position="33 30 25">
+        </a-entity> -->
+        <!-- <a-entity
+            light="
+                type: directional; 
+                color: #FFFFFF; 
+                intensity: 1.5"
+            position="111.606 57.803 73.619">
+        </a-entity> -->
+        <!-- <a-entity
+            light="
+                type: directional; 
+                color: #FFFFFF; 
+                intensity: 0.3"
+            position="39.457 233.014 172.144">
+        </a-entity>
+        <a-entity
+            light="
+                type: directional; 
+                color: #b4a8e1; 
+                intensity: 0.5"
+            position="-309.522 138.552 -127.857">
+        </a-entity>
+        <a-entity
+            light="
+                type: spot; 
+                color: #FFF; 
+                intensity: 0.5"
+            position="17.776 8.292 16.930">
+        </a-entity> -->
+
+        <a-entity light="type: ambient; color: #3a3f66; intensity: 0.35"></a-entity>
+
+        <a-entity id="sunTarget" position="13 0 10"></a-entity>
+
+        <a-entity
+            light="type: directional; color: #6f7fc0; intensity: 0.5;
+                target: #sunTarget; castShadow: true;
+                shadowMapWidth: 2048; shadowMapHeight: 2048;
+                shadowCameraLeft: -20; shadowCameraRight: 20;
+                shadowCameraTop: 20; shadowCameraBottom: -20;
+                shadowCameraFar: 100; shadowBias: -0.0005"
+            position="33 30 25">
+        </a-entity>
+
+        <!-- PLAYER CAMERA-->
+        <a-camera
+            id="playerCamera"
+            look-controls="enabled: false"
+            wasd-controls="enabled: false"
+            follow-camera="target: #player">
+        </a-camera>
+
+        <!-- GROUND -->
+        <a-entity id="ground">
+            <a-entity
+                gltf-model="#dirt1"
+                class="groundable"
+                position="19.954 0 12.375"
+                scale="0.02 0.02 0.02">
+            </a-entity>
+
+            <a-entity
+                gltf-model="#dirt2"
+                class="groundable"
+                position="19.954 0.007 12.375"
+                scale="0.01 0.01 0.01">
+            </a-entity>
+        </a-entity>
+
+        <!-- ROADS -->
+        <a-entity id="roads">
+            <a-entity
+                gltf-model="#road1"
+                class="groundable"
+                position="8.933 0.090 8.850">
+            </a-entity>
+        </a-entity>
+
+        <!-- BUILDINGS -->
+        <a-entity id="buildings">
+            <a-entity
+                id="mainBuilding"
+                gltf-model="#building-2"
+                class="groundable obstacle"
+                position="19.303 1.547 14.444"
+                rotation="0 -137.02 0">
+            </a-entity>
+        </a-entity>
+
+        <!-- PROPS -->
+        <a-entity id="props">
+            <a-entity
+                gltf-model="#car-1"
+                class="groundable obstacle"
+                position="8.933 0.090 8.850">
+            </a-entity>
+        </a-entity>
+
+        <a-box
+            id="goalBox"
+            class="groundable"
+            position="18.237 7.8 16.797"
+            width="2"
+            height="2"
+            depth="0.2"
+            rotation="-89.982 0.017 43.343"
+            material="
+                src: #floorColor;
+                repeat: 4 2;
+                roughness: 1;
+                metalness: 0">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.82582 6.52288 15.03181" 
+            width="4" 
+            height="2" 
+            depth="0.5" 
+            rotation="-89.982 0.017 43.343" 
+            material="
+                src: #floorColor; 
+                repeat: 4 2; roughness: 1" 
+            geometry="
+                width: 3; 
+                height: 0.5; 
+                depth: 0.2"
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="19.53238 5.28671 11.24741" 
+            width="0.5" 
+            height="0.5" 
+            depth="0.5" 
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="width: 0.5; 
+                height: 0.5; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <!-- LEVEL 2 BOX -->
+        <a-box 
+            class="groundable" 
+            position="15.104 2.223 15.650" 
+            width="0.5" 
+            height="0.5" 
+            depth="0.5" 
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="width: 0.5; 
+                height: 0.5; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="14.788 2.666 16.297" 
+            width="0.5" 
+            height="0.5" 
+            depth="0.5" 
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="width: 0.5; 
+                height: 0.5; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="15.414 3.236 17.124" 
+            width="0.5" 
+            height="0.2" 
+            depth="0.5" 
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="width: 0.5; 
+                height: 0.5; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="15.911 3.481 17.383" 
+            width="0.5" 
+            height="0.2"  
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.2; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="16.325 3.745 17.671" 
+            width="0.5" 
+            height="0.2" 
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.2; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="16.960 4.036 17.671" 
+            width="0.5" 
+            height="0.2"  
+            rotation="-89.982 0.017 43.343" 
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.2; 
+                depth: 0.2" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="16.680 4.799 16.450" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-56.903 62.272 -115.911"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 3; 
+                height: 0.1; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="16.525 5.907 16.992" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-56.903 -120.012 -115.911"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 3; 
+                height: 0.1; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="18.707 7.374 18.193" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-56.903 -56.150 -115.911"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 3; 
+                height: 0.1; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+        <!-- LEVEL 3 -->
+        <a-box 
+            class="groundable" 
+            position="20.523 2.252 10.033" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-56.903 -56.150 -115.911"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.5; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="21.221 2.516 10.822" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-61.675 -166.243 23.924"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.5; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="21.221 2.516 11.858" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-84.503 146.218 82.196"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.5; 
+                height: 0.5; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="21.087 2.741 12.622" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-84.503 146.218 82.196"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.2; 
+                depth: 0.1" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="21.306 2.861 13.466" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-84.503 -126.373 82.196"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.3; 
+                depth: 0.05" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="21.039 2.945 14.175" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-87.496 93.641 132.076"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.1; 
+                depth: 0.05" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.359 3.093 14.750" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-87.496 93.641 132.076"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.1; 
+                depth: 0.05" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="19.741 3.211 15.265" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-87.496 93.641 132.076"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.1; 
+                depth: 0.05" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable moving"
+            position="19.392 3.211 15.240" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-87.496 93.641 132.076"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.3; 
+                height: 0.3; 
+                depth: 0.05" 
+            visible=""
+            animation="property: position; to: 18.512 3.214 14.054; dir: alternate; dur: 6000; loop: true">
+        </a-box>
+
+        <!-- SECOND CHECK POINT -->
+
+        <a-box
+            id="goalBox"
+            class="groundable"
+            position="18.189 3.211 13.833"
+            width="0.3"
+            height="0.3"
+            depth="0.05"
+            rotation="-87.496 93.641 132.076"
+            material="
+                src: #floorColor;
+                repeat: 4 2;
+                roughness: 1;
+                metalness: 0">
+        </a-box>
+
+        <!-- LEVEL THREE -->
+
+        <a-box 
+            class="groundable" 
+            position="20.525 2.178 14.212" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-64.359 -127.327 82.965"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1.3; 
+                height: 0.1; 
+                depth: 0.05" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.587 2.546 14.782" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-82.219 103.912 109.311"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.3; 
+                height: 0.02; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.257 2.566 15.111" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-82.219 112.827 109.311"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.3; 
+                height: 0.02; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.345 2.763 15.760" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 96.981 -173.427"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.02; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-sphere
+            class="groundable"
+            position="19.865 2.737 16.258"
+            scale="0.200 0.200 0.200"
+            radius="0.5"
+            color="#FFFFFF"
+            segments-width="32"
+            segments-height="32"
+            shadow>
+        </a-sphere>
+
+        <a-sphere
+            class="groundable"
+            position="19.547 2.897 16.658"
+            scale="0.200 0.200 0.200"
+            radius="0.5"
+            color="#FFFFFF"
+            segments-width="32"
+            segments-height="32"
+            shadow>
+        </a-sphere>
+
+        <a-sphere
+            class="groundable moving"
+            position="19.320 2.874 16.770"
+            scale="0.200 0.200 0.200"
+            radius="0.5"
+            color="#FFFFFF"
+            segments-width="32"
+            segments-height="32"
+            shadow
+            animation="property: position; to: 19.320 3.911 16.770; dir: alternate; dur: 6000; loop: true"></a-sphere>>
+        </a-sphere>
+
+        <a-sphere
+            class="groundable moving"
+            position="19.568 5.033 16.591"
+            scale="0.200 0.200 0.200"
+            radius="0.5"
+            color="#FFFFFF"
+            segments-width="32"
+            segments-height="32"
+            shadow
+            animation="property: position; to: 19.482 3.402 16.591; dir: alternate; dur: 6000; loop: true"></a-sphere>>
+        </a-sphere>
+
+        <a-box 
+            class="groundable" 
+            position="19.976 5.031 16.148" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 37.171 -173.427"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.02; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.270 5.067 15.277" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 20.056 66.052"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 1; 
+                height: 0.02; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.355 5.136 14.533" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 20.056 66.052"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.1; 
+                height: 0.1; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <a-box 
+            class="groundable" 
+            position="20.361 5.232 14.229" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 20.056 66.052"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.1; 
+                height: 0.1; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+
+        <!-- Check Point -->
+        <a-box 
+            id="goalBox"
+            class="groundable" 
+            position="20.479 5.292 13.901" 
+            width="3" 
+            height="0.1" 
+            depth="0.1" 
+            rotation="-79.718 20.056 66.052"
+            material="src: #floorColor; 
+                repeat: 4 2; 
+                roughness: 1"
+            geometry="
+                width: 0.3; 
+                height: 0.3; 
+                depth: 0.02" 
+            visible="">
+        </a-box>
+        
+
+        <!-- ARROW -->
+
+        <a-cone
+            position="18.371 9.861 16.877"
+            radius-bottom="0.2"
+            radius-top="0"
+            height="0.5"
+            segments-radial="3"
+            rotation="180 0 0"
+            color="#FFD700"
+            animation="property: position; to: 18.371 9.4 16.877; dir: alternate; dur: 1000; loop: true">
+        </a-cone>
+
+        <!-- PLAYER --> 
+        <a-entity
+            id="player"
+            position="2.337 0.534 1.077"
+            rotation="0 0 0"
+            scale="1 1 1"
+            ball-movement>
+
+            <a-entity
+                gltf-model="#player-skin"
+                scale="0.5 0.5 0.5">
+            </a-entity>
+
+        </a-entity>
+
+        <!-- GROUND DETECTION SENSOR -->
+        <a-entity
+            id="groundSensor"
+            raycaster="
+                objects: .groundable;
+                direction: 0 -1 0;
+                far: 4;
+                interval: 0">
+        </a-entity>
+
+
+        <!-- OBSTACLE DETECTION SENSOR -->
+        <a-entity
+            id="obstacleSensor"
+            raycaster="
+                objects: .obstacle;
+                direction: 0 0 -1;
+                far: 0.8;
+                interval: 0">
+        </a-entity>
+
+        <a-entity
+            id="obstacleSensor"
+            raycaster="
+                objects: .obstacle;
+                direction: 0 0 -1;
+                far: 0.8;
+                interval: 0">
+        </a-entity>
+        
+
+    </a-scene>
+
+
+</body>
+</html>
